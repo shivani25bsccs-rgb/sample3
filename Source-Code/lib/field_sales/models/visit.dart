@@ -10,6 +10,10 @@ class Visit {
     this.startedAt,
     this.completedAt,
     this.note,
+    this.checkInLatitude,
+    this.checkInLongitude,
+    this.checkOutLatitude,
+    this.checkOutLongitude,
   });
 
   final String id;
@@ -20,6 +24,15 @@ class Visit {
   final DateTime? startedAt;
   final DateTime? completedAt;
   final String? note;
+  final double? checkInLatitude;
+  final double? checkInLongitude;
+  final double? checkOutLatitude;
+  final double? checkOutLongitude;
+
+  Duration get duration =>
+      startedAt == null || completedAt == null
+          ? Duration.zero
+          : completedAt!.difference(startedAt!);
 
   Map<String, Object?> toJson() => {
         'id': id,
@@ -30,6 +43,10 @@ class Visit {
         'startedAt': startedAt?.toIso8601String(),
         'completedAt': completedAt?.toIso8601String(),
         'note': note,
+        'checkInLatitude': checkInLatitude,
+        'checkInLongitude': checkInLongitude,
+        'checkOutLatitude': checkOutLatitude,
+        'checkOutLongitude': checkOutLongitude,
       };
 
   factory Visit.fromJson(Map<String, Object?> json) => Visit(
@@ -45,5 +62,9 @@ class Visit {
             ? null
             : DateTime.parse(json['completedAt'] as String),
         note: json['note'] as String?,
+        checkInLatitude: (json['checkInLatitude'] as num?)?.toDouble(),
+        checkInLongitude: (json['checkInLongitude'] as num?)?.toDouble(),
+        checkOutLatitude: (json['checkOutLatitude'] as num?)?.toDouble(),
+        checkOutLongitude: (json['checkOutLongitude'] as num?)?.toDouble(),
       );
 }
